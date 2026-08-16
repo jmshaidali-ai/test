@@ -1,1 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistics Operations Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div class="logo">
+        LOGI<span>TRACK</span>
+    </div>
+
+    <div class="menu">
+        <a href="#" class="active" onclick="showPage('dashboard')">📊 Dashboard</a>
+        <a href="#" onclick="showPage('bl')">📄 Bill of Lading</a>
+        <a href="#" onclick="showPage('shipments')">🚢 Shipments</a>
+        <a href="#" onclick="showPage('vehicles')">🚛 Transport</a>
+        <a href="#" onclick="showPage('customs')">🛃 Customs</a>
+        <a href="#" onclick="showPage('delivery')">📦 Delivery</a>
+        <a href="#" onclick="showPage('invoices')">💰 Invoices</a>
+    </div>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+
+        <div>
+            <h2 id="pageTitle">Logistics Dashboard</h2>
+            <p>Shipment & Transport Management</p>
+        </div>
+
+        <div class="profile">
+            👤 Logistics Operations
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active-page">
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-title">Total BL</div>
+                <div class="number">128</div>
+                <div class="small">+12 this month</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Containers</div>
+                <div class="number">356</div>
+                <div class="small">Active shipments</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Vehicles</div>
+                <div class="number">214</div>
+                <div class="small">Transport units</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Delivered</div>
+                <div class="number">76</div>
+                <div class="small">Completed</div>
+            </div>
+
+        </div>
+
+
+        <div class="section-box">
+
+            <div class="section-header">
+                <h3>Shipment Overview</h3>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search BL / Container / Customer..."
+                    onkeyup="searchTable()"
+                >
+            </div>
+
+            <table id="shipmentTable">
+
+                <thead>
+                    <tr>
+                        <th>BL Number</th>
+                        <th>Customer</th>
+                        <th>Route</th>
+                        <th>Container</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>BL20260001</td>
+                        <td>ABC Machinery</td>
+                        <td>Shanghai → Jeddah</td>
+                        <td>MSCU1234567</td>
+                        <td><span class="status transit">In Transit</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>BL20260002</td>
+                        <td>SANY</td>
+                        <td>Shanghai → Dammam</td>
+                        <td>MSCU7654321</td>
+                        <td><span class="status delivered">Delivered</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>BL20260003</td>
+                        <td>Construction Co.</td>
+                        <td>Ningbo → Jeddah</td>
+                        <td>MSCU9876543</td>
+                        <td><span class="status customs">Customs</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>BL20260004</td>
+                        <td>Industrial Group</td>
+                        <td>Shanghai → Yanbu</td>
+                        <td>MSCU4567891</td>
+                        <td><span class="status pending">Pending</span></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="section-box">
+
+            <h3>Logistics Process</h3>
+
+            <div class="process">
+
+                <div class="process-step">
+                    <strong>01</strong>
+                    <span>Bill of Lading</span>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="process-step">
+                    <strong>02</strong>
+                    <span>Shipment</span>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="process-step">
+                    <strong>03</strong>
+                    <span>Customs</span>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="process-step">
+                    <strong>04</strong>
+                    <span>Transport</span>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="process-step">
+                    <strong>05</strong>
+                    <span>Delivery</span>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="process-step">
+                    <strong>06</strong>
+                    <span>Invoice</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BILL OF LADING -->
+
+    <section id="bl" class="page">
+
+        <div class="section-box">
+
+            <h3>Bill of Lading Management</h3>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>BL Number</th>
+                        <th>Shipper</th>
+                        <th>Consignee</th>
+                        <th>POL</th>
+                        <th>POD</th>
+                        <th>Vessel</th>
+                        <th>ETA</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>BL20260001</td>
+                        <td>ABC Machinery</td>
+                        <td>Saudi Import Co.</td>
+                        <td>Shanghai</td>
+                        <td>Jeddah</td>
+                        <td>MSC Example</td>
+                        <td>20-Aug-2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>BL20260002</td>
+                        <td>SANY</td>
+                        <td>Saudi Equipment</td>
+                        <td>Ningbo</td>
+                        <td>Dammam</td>
+                        <td>Demo Express</td>
+                        <td>22-Aug-2026</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- SHIPMENTS -->
+
+    <section id="shipments" class="page">
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-title">In Transit</div>
+                <div class="number">42</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">At Port</div>
+                <div class="number">18</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Customs</div>
+                <div class="number">12</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Delivered</div>
+                <div class="number">76</div>
+            </div>
+
+        </div>
+
+        <div class="section-box">
+
+            <h3>Shipment Tracking</h3>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Shipment</th>
+                        <th>Vessel</th>
+                        <th>POL</th>
+                        <th>POD</th>
+                        <th>ETA</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>BL20260001</td>
+                        <td>MSC Example</td>
+                        <td>Shanghai</td>
+                        <td>Jeddah</td>
+                        <td>20-Aug-2026</td>
+                        <td><span class="status transit">In Transit</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>BL20260003</td>
+                        <td>Ocean Star</td>
+                        <td>Ningbo</td>
+                        <td>Jeddah</td>
+                        <td>18-Aug-2026</td>
+                        <td><span class="status customs">Customs</span></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- VEHICLES -->
+
+    <section id="vehicles" class="page">
+
+        <div class="section-box">
+
+            <h3>Transport Management</h3>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Driver</th>
+                        <th>Loading</th>
+                        <th>Destination</th>
+                        <th>Shipment</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>TRK-1001</td>
+                        <td>Ahmed Ali</td>
+                        <td>Dammam Yard</td>
+                        <td>Jeddah</td>
+                        <td>BL20260001</td>
+                        <td><span class="status transit">In Transit</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>TRK-1002</td>
+                        <td>Mohammed Khan</td>
+                        <td>Jeddah Port</td>
+                        <td>Dammam</td>
+                        <td>BL20260002</td>
+                        <td><span class="status delivered">Delivered</span></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- CUSTOMS -->
+
+    <section id="customs" class="page">
+
+        <div class="section-box">
+
+            <h3>Customs Clearance</h3>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>BL</th>
+                        <th>Invoice</th>
+                        <th>Packing List</th>
+                        <th>Customs</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>BL20260001</td>
+                        <td>INV-001</td>
+                        <td>PL-001</td>
+                        <td>Declaration Submitted</td>
+                        <td><span class="status transit">Processing</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>BL20260002</td>
+                        <td>INV-002</td>
+                        <td>PL-002</td>
+                        <td>Released</td>
+                        <td><span class="status delivered">Cleared</span></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- DELIVERY -->
+
+    <section id="delivery" class="page">
+
+        <div class="section-box">
+
+            <h3>Delivery Management</h3>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Shipment</th>
+                        <th>Vehicle</th>
+                        <th>Origin</th>
+                        <th>Destination</th>
+                        <th>POD</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>BL20260001</td>
+                        <td>TRK-1001</td>
+                        <td>Jeddah</td>
+                        <td>Dammam</td>
+                        <td>Pending</td>
+                        <td><span class="status transit">In Transit</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>BL20260002</td>
+                        <td>TRK-1002</td>
+                        <td>Dammam</td>
+                        <td>Jeddah</td>
+                        <td>Received</td>
+                        <td><span class="status delivered">Delivered</span></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- INVOICES -->
+
+    <section id="invoices" class="page">
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-title">Total Invoices</div>
+                <div class="number">96</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Pending</div>
+                <div class="number">18</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Paid</div>
+                <div class="number">78</div>
+            </div>
+
+        </div>
+
+        <div class="section-box">
+
+            <h3>Invoice Management</h3>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Invoice</th>
+                        <th>Customer</th>
+                        <th>Shipment</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>INV-2026-001</td>
+                        <td>ABC Machinery</td>
+                        <td>BL20260001</td>
+                        <td>SAR 8,500</td>
+                        <td>16-Aug-2026</td>
+                        <td><span class="status pending">Pending</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>INV-2026-002</td>
+                        <td>SANY</td>
+                        <td>BL20260002</td>
+                        <td>SAR 12,000</td>
+                        <td>15-Aug-2026</td>
+                        <td><span class="status delivered">Paid</span></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
